@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_NAME } from "@/lib/seo/site";
+import { ICON_VERSION, SITE_NAME } from "@/lib/seo/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -16,19 +16,19 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["education", "productivity", "utilities"],
     icons: [
       {
-        src: "/icon-192x192.png",
+        src: `/icon-192x192.png?v=${ICON_VERSION}`,
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icon-192x192.png",
+        src: `/icon-192x192.png?v=${ICON_VERSION}`,
         sizes: "192x192",
         type: "image/png",
         purpose: "maskable",
       },
       {
-        src: "/favicon.ico",
+        src: `/favicon.ico?v=${ICON_VERSION}`,
         sizes: "48x48",
         type: "image/x-icon",
       },

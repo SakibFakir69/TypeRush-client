@@ -8,7 +8,7 @@ import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AdConsentProvider } from "@/components/ads/AdConsentProvider";
-import { SITE_URL, TITLE_TEMPLATE } from "@/lib/seo/site";
+import { ICON_VERSION, SITE_URL, TITLE_TEMPLATE } from "@/lib/seo/site";
 import "./globals.css";
 
 const ubuntu = Ubuntu({
@@ -51,15 +51,43 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
-      { url: "/icon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/icon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-48x48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icon-96x96.png", sizes: "96x96", type: "image/png" },
-      { url: "/icon-144x144.png", sizes: "144x144", type: "image/png" },
-      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      {
+        url: `/favicon.ico?v=${ICON_VERSION}`,
+        sizes: "48x48",
+        type: "image/x-icon",
+      },
+      {
+        url: `/icon-16x16.png?v=${ICON_VERSION}`,
+        sizes: "16x16",
+        type: "image/png",
+      },
+      {
+        url: `/icon-32x32.png?v=${ICON_VERSION}`,
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: `/icon-48x48.png?v=${ICON_VERSION}`,
+        sizes: "48x48",
+        type: "image/png",
+      },
+      {
+        url: `/icon-96x96.png?v=${ICON_VERSION}`,
+        sizes: "96x96",
+        type: "image/png",
+      },
+      {
+        url: `/icon-144x144.png?v=${ICON_VERSION}`,
+        sizes: "144x144",
+        type: "image/png",
+      },
+      {
+        url: `/icon-192x192.png?v=${ICON_VERSION}`,
+        sizes: "192x192",
+        type: "image/png",
+      },
     ],
-    apple: "/apple-touch-icon.png",
+    apple: `/apple-touch-icon.png?v=${ICON_VERSION}`,
   },
   other: {
     "google-adsense-account": "ca-pub-6208140455870067",

@@ -29,6 +29,18 @@ export const SITE_URL = raw;
 export const SITE_NAME = "TypePotijogita";
 
 /**
+ * Cache-buster appended to the icon URLs.
+ *
+ * Edge stores favicons in its own database and is far stickier than Chrome:
+ * once it records the "no icon" answer for a URL it can keep showing a blank
+ * tab even after the file starts returning 200 and even after a hard reload
+ * (favicons are not part of the page cache). Changing the URL makes Edge
+ * fetch the icon again. Bump this whenever the artwork or file location
+ * changes — the app/favicon.ico link Next generates is already content-hashed.
+ */
+export const ICON_VERSION = "2";
+
+/**
  * The title suffix used on every page.
  *
  * Next applies a layout's `title.template` to its CHILD segments only, and
