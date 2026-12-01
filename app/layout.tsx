@@ -116,12 +116,17 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/#website`,
-      url: process.env.NEXT_PUBLIC_SITE_URL,
+      // Absolute, canonical URLs only. `NEXT_PUBLIC_SITE_URL` is not set in
+      // production (and must not be able to change the canonical host), so
+      // reading it here emitted `"@id": "/#website"` with no `url` at all,
+      // which gives Google no WebSite entity to attach the site name and
+      // favicon to.
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "TypePotijogita",
       potentialAction: {
         "@type": "SearchAction",
-        target: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/search?q={search_term_string}`,
+        target: `${SITE_URL}/search?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
     },
